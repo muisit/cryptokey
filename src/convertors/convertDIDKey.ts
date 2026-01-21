@@ -9,7 +9,8 @@ export async function convertFromDIDKey(didUrl: string): Promise<CryptoKey> {
     throw new Error("Unable to decode did:key " + didUrl);
   }
 
-  const keycode = didUrl.split(":")[2].split("#")[0];
+  const didKey = didUrl.split('#')[0];
+  const keycode = didKey.split(":")[2];
   // did:key is _always_ encoded as base58btc
   const bytestring = bases.base58btc.decode(keycode);
   const codec = varint.decode(bytestring);

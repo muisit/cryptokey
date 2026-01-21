@@ -6,7 +6,7 @@ export async function convertFromDIDJWK(didUrl: string): Promise<CryptoKey> {
   if (!didUrl.startsWith("did:jwk:")) {
     throw new Error("Invalid did:jwk");
   }
-  const encoded = didUrl.slice(8);
+  const encoded = didUrl.slice(8).split('#')[0];
   return await convertFromDIDJWKBytes(fromString(encoded, "base64url"));
 }
 
